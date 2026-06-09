@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Ranchi Urban Expansion GIS – Dark Map | Ward-wise Growth 1994‑2024</title>
+    <!-- Leaflet CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Shapefile to GeoJSON (shpjs) -->
+    <script src="https://cdn.jsdelivr.net/npm/shpjs@4.0.4/dist/shp.js"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- External CSS & JS -->
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+<div class="header">
+    <h1><i class="fas fa-city"></i> Ranchi Municipality · Urban Expansion Atlas</h1>
+    <p>Click any ward → popup shows yearly built-up area (km²) | Dark map theme | GeoJSON/Shapefile upload</p>
+</div>
+<div class="main-container">
+    <div class="info-panel">
+        <div class="panel-section">
+            <div class="panel-title"><i class="fas fa-draw-polygon"></i> Upload Ward Boundaries</div>
+            <div class="upload-group">
+                <label><i class="fas fa-file-code"></i> GeoJSON (.geojson/.json) with embedded expansion data</label>
+                <input type="file" id="geojsonFileInput" accept=".geojson,.json">
+            </div>
+            <div class="upload-group">
+                <label><i class="fas fa-file-archive"></i> Shapefile (.zip) – reads .dbf attributes</label>
+                <input type="file" id="shapefileInput" accept=".zip">
+            </div>
+            <button id="resetDefaultBtn" class="btn btn-outline"><i class="fas fa-undo-alt"></i> Reset to Default Ranchi Wards</button>
+            <div class="info-text">
+                <i class="fas fa-lightbulb"></i> GeoJSON properties must include year fields like <strong>Urban_1994, Urban_2000, ...</strong> or <strong>1994, 2000, ...</strong>. Click any ward to see expansion in popup.
+            </div>
+        </div>
+        <div id="statusMsg" class="status-msg"><i class="fas fa-map-marked-alt"></i> Ready. Load boundaries or use default.</div>
+        <div class="footnote">
+            <i class="fas fa-chart-line"></i> Urban expansion = built‑up area (km²) per ward · Ranchi development simulation
+        </div>
+    </div>
+    <div id="map"></div>
+</div>
+</body>
+</html>
